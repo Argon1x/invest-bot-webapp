@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инвест Бот</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, sans-serif; background: #0d1117; color: #fff; padding: 16px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header h1 { font-size: 20px; font-weight: 600; }
+.status { color: #00cc44; font-size: 12px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.card { background: #161b22; border-radius: 16px; padding: 16px; border: 1px solid #21262d; }
+.card .icon { font-size: 24px; margin-bottom: 8px; }
+.card .label { color: #8b949e; font-size: 11px; margin-bottom: 4px; }
+.card .value { font-size: 16px; font-weight: 600; }
+.green { color: #00cc44; }
+.red { color: #ff4444; }
+.section { margin-bottom: 20px; }
+.section-title { color: #8b949e; font-size: 11px; letter-spacing: 1px; margin-bottom: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { background: #161b22; border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer; border: 1px solid #21262d; transition: background 0.15s; }
+.btn:active { background: #21262d; }
+.btn .bicon { font-size: 22px; display: block; margin-bottom: 6px; }
+.btn .blabel { color: #8b949e; font-size: 11px; }
+.ai-btn { background: #0d2137; border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; border: 1px solid #00cc44; }
+.ai-btn:active { background: #0f2d4a; }
+.ai-btn .alabel { color: #00cc44; font-size: 15px; font-weight: 600; }
+.ai-btn .asub { color: #8b949e; font-size: 11px; margin-top: 4px; }
+.loading { color: #8b949e; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Инвест бот</h1>
+  <span class="status" id="status">● Загрузка...</span>
+</div>
+
+<div class="cards" id="cards">
+  <div class="loading">Загрузка данных...</div>
+</div>
+
+<div class="section">
+  <div class="section-title">АНАЛИЗ</div>
+  <div class="grid3">
+    <div class="btn" onclick="sendCmd('📍 Точки входа/выхода')">
+      <span class="bicon">📍</span>
+      <span class="blabel">Вход/выход</span>
+    </div>
+    <div class="btn" onclick="sendCmd('🛑 Стоп-лосс')">
+      <span class="bicon">🛑</span>
+      <span class="blabel">Стоп-лосс</span>
+    </div>
+    <div class="btn" onclick="sendCmd('🌍 Анализ рынка')">
+      <span class="bicon">🌍</span>
+      <span class="blabel">Рынок</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">ПОРТФЕЛЬ</div>
+  <div class="grid3">
+    <div class="btn" onclick="sendCmd('📊 Портфель')">
+      <span class="bicon">📊</span>
+      <span class="blabel">Портфель</span>
+    </div>
+    <div class="btn" onclick="sendCmd('📉 Графики')">
+      <span class="bicon">📉</span>
+      <span class="blabel">Графики</span>
+    </div>
+    <div class="btn" onclick="sendCmd('💰 Сводка')">
+      <span class="bicon">💰</span>
+      <span class="blabel">Сводка</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">ИСТОРИЯ</div>
+  <div class="grid2">
+    <div class="btn" onclick="sendCmd('🗓 История')">
+      <span class="bicon">🗓</span>
+      <span class="blabel">История</span>
+    </div>
+    <div class="btn" onclick="sendCmd('💵 Налоги')">
+      <span class="bicon">💵</span>
+      <span class="blabel">Налоги</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">AI ПОМОЩНИК</div>
+  <div class="grid2">
+    <div class="ai-btn" onclick="sendCmd('🤖 Спросить AI')">
+      <div class="alabel">Спросить AI</div>
+      <div class="asub">Анализ портфеля</div>
+    </div>
+    <div class="btn" onclick="sendCmd('⚙️ Настройки')">
+      <span class="bicon">⚙️</span>
+      <span class="blabel">Настройки</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+document.getElementById('status').textContent = '● Онлайн';
+
+function sendCmd(cmd) {
+  tg.sendData(cmd);
+  tg.close();
+}
+</script>
+</body>
+</html>
