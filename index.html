@@ -119,7 +119,14 @@ if (tg) {
 document.getElementById('status').textContent = '● Онлайн v2';
 
 function sendCmd(cmd) {
-  document.getElementById('status').textContent = '● Выбрано: ' + cmd;
+  document.getElementById('status').textContent = '● Отправляю: ' + cmd;
+
+  if (!tg) {
+    document.getElementById('status').textContent = '● Открой через Telegram';
+    return;
+  }
+
+  tg.sendData(cmd);
 }
 </script>
 </body>
