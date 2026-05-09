@@ -109,15 +109,17 @@ body { font-family: -apple-system, sans-serif; background: #0d1117; color: #fff;
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const tg = window.Telegram ? window.Telegram.WebApp : null;
 
-document.getElementById('status').textContent = '● Онлайн';
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+document.getElementById('status').textContent = '● Онлайн v2';
 
 function sendCmd(cmd) {
-  tg.sendData(cmd);
-  tg.close();
+  document.getElementById('status').textContent = '● Выбрано: ' + cmd;
 }
 </script>
 </body>
